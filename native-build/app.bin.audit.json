@@ -1,28 +1,28 @@
 {
   "target": "M-VAVE FM-1 / JieLi AC791N-WL82 / pi32v2",
-  "app_bytes": 553804,
-  "app_sha256": "78901b452f4f52b088f5277601979a581a49c54a8b99fb4e6d11c594b13695e0",
+  "app_bytes": 554308,
+  "app_sha256": "4c0d28e0f6fab5243b9b58653ee33b6fc8bbe6749e995480875e5771ef55fef2",
   "app_slot_bytes": 581564,
-  "headroom_bytes": 27760,
+  "headroom_bytes": 27256,
   "expected_start": "0x2000120",
   "entry_stub_ok": true,
   "safe_ram": [
     "0x1c00000",
     "0x1c7f000"
   ],
-  "symbol_count": 1181,
+  "symbol_count": 1187,
   "sections": [
     {
       "name": ".ram_text",
       "size": 2904,
       "vma": 29360128,
-      "lma": 34105236,
+      "lma": 34105740,
       "file_offset": 552448,
       "nobits": false
     },
     {
       "name": ".text",
-      "size": 550516,
+      "size": 551020,
       "vma": 33554720,
       "lma": 33554720,
       "file_offset": 800,
@@ -48,13 +48,13 @@
       "name": ".data",
       "size": 384,
       "vma": 29392896,
-      "lma": 34108140,
+      "lma": 34108644,
       "file_offset": 555776,
       "nobits": false
     },
     {
       "name": ".bss",
-      "size": 95372,
+      "size": 95404,
       "vma": 29393280,
       "lma": 29393280,
       "file_offset": 556160,

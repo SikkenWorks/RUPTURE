@@ -1,3 +1,7 @@
+## V2.1.5
+
+- Steady GROWL bypasses the carrier crossfade calculation. Diagnostics > PRESET TIMING shows maximum wall/render and late blocks for the first eight rendered blocks and later blocks. Preset activation and audio restart reset both windows. Turn SEL on this page to start a manual comparison.
+
 ## V2.1.4
 
 - GROWL reads the full wavetable directly below the first band transition, including during pitch modulation.

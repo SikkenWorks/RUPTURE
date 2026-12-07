@@ -1,13 +1,13 @@
 {
-  "version": "2.1.4",
+  "version": "2.1.5",
   "project": "RUPTURE",
   "synthesis": "Cycle Exchange Synthesis (CXS) / bandlimited SAW",
   "firmware_identity": "FM-1_968",
-  "firmware_file": "RUPTURE-V2.1.4-STABLE.fwsc",
+  "firmware_file": "RUPTURE-V2.1.5-STABLE.fwsc",
   "firmware_bytes": 610086,
-  "firmware_sha256": "daa6e5181f4b2abb240442b2f4b68a6581570e6fb7b69a4fe7a3c0c9cad4575a",
-  "app_bytes": 553804,
-  "app_sha256": "78901b452f4f52b088f5277601979a581a49c54a8b99fb4e6d11c594b13695e0",
+  "firmware_sha256": "f210ba3ca431995ea7919600ca3dcc3fe74858156b22d4e09ae369932ec8fae8",
+  "app_bytes": 554308,
+  "app_sha256": "4c0d28e0f6fab5243b9b58653ee33b6fc8bbe6749e995480875e5771ef55fef2",
   "native_screens": 126,
   "physical_fm1_verified": false,
   "auto_save_debounce_ms": 20000,
@@ -330,7 +330,7 @@
   },
   "release_stage": "SOFTWARE_RC_PENDING_HARDWARE_VALIDATION",
   "release_ready": false,
-  "release_note": "Direct full-band GROWL lookup below the first crossfade.",
+  "release_note": "Steady GROWL mix bypass and split preset timing windows.",
   "headroom_qualification": "Native link/app allocation audits pass. Real DSP overhead and analogue jack behavior are unmeasured.",
   "v180": {
     "reverb_engines": [
@@ -1425,11 +1425,11 @@
     "no_dma_lates_guaranteed": false,
     "host_underrun_already_occurred_reversible": false
   },
-  "experimental_firmware_file": "RUPTURE-V2.1.4-CORE2-EXPERIMENTAL.fwsc",
+  "experimental_firmware_file": "RUPTURE-V2.1.5-CORE2-EXPERIMENTAL.fwsc",
   "experimental_firmware_bytes": 610086,
-  "experimental_firmware_sha256": "1281bfd0829404dac3e83a305ed76fac615c5e28f18ff573b18bfa17d8db7255",
-  "experimental_app_bytes": 560652,
-  "experimental_app_sha256": "61462cc92c21561d92bed2655cd67517de55c1fd77862f6e8b431877e92d06b4",
+  "experimental_firmware_sha256": "eb863f09334ca52cbb8db9f9692e4846a648403e8640e73eaeb797474c117cfc",
+  "experimental_app_bytes": 561124,
+  "experimental_app_sha256": "eaa95056ef0cfff800f2022c3e638c4b3eee5093517167ba8bdae2f7793862d8",
   "cpu1_dual_fwsc_v236": {
     "fwsc_count_per_iteration": 2,
     "stable_filename": "RUPTURE-V2.0.36-STABLE.fwsc",

@@ -92,7 +92,23 @@ static ru_note_scope_guard_t native_note_scope_guard;
 static volatile uint32_t native_preset_wall_peak,native_preset_render_peak;
 static volatile uint32_t native_preset_min_slack;
 static volatile uint32_t native_preset_late_base,native_preset_guard_base;
+static volatile uint32_t ru_window_wall[2],ru_window_render[2],ru_window_late[2];
+static volatile uint8_t ru_first_blocks;
+static void ru_window_reset(void){
+ ru_first_blocks=8u;
+ for(unsigned i=0;i<2;i++){
+  ru_window_wall[i]=0;ru_window_render[i]=0;ru_window_late[i]=0;
+ }
+}
+static inline void ru_window_record(uint32_t wall,uint32_t render,uint8_t late){
+ unsigned i=ru_first_blocks?0u:1u;
+ if(ru_first_blocks)--ru_first_blocks;
+ if(wall>ru_window_wall[i])ru_window_wall[i]=wall;
+ if(render>ru_window_render[i])ru_window_render[i]=render;
+ if(late && ru_window_late[i]!=UINT32_MAX)++ru_window_late[i];
+}
 static void native_preset_profile_reset(void){
+ ru_window_reset();
  native_preset_wall_peak=0u;native_preset_render_peak=0u;
  native_preset_min_slack=ETCH_NATIVE_FRAMES*544u;
  native_preset_late_base=native_late;
@@ -521,8 +537,9 @@ etch_native_reset(&native_audio);native_audio.keys=keys&0x7ffffffu;}
   if(!etch_audio_dma_preflight(half,fm1_audio_free_half(),start,
       fm1_ticks(),ETCH_NATIVE_FRAMES*544u)){
 #ifdef RUPTURE_BUILD
-   ru_note_dma_record(&native_note_dma,nd_edges,render_elapsed,
-                      (uint32_t)(fm1_ticks()-start),1u);
+   uint32_t wall=(uint32_t)(fm1_ticks()-start);
+   ru_window_record(wall,render_elapsed,1u);
+   ru_note_dma_record(&native_note_dma,nd_edges,render_elapsed,wall,1u);
 #endif
    fm1_audio_ack_half();
    ++native_dma_blocked;++native_late;
@@ -643,6 +660,7 @@ etch_native_reset(&native_audio);native_audio.keys=keys&0x7ffffffu;}
   if(measure.render_ticks>native_max_ticks)native_max_ticks=measure.render_ticks;
   if(measure.wall_ticks>native_max_wall_ticks)native_max_wall_ticks=measure.wall_ticks;
 #ifdef RUPTURE_BUILD
+  ru_window_record(measure.wall_ticks,render_elapsed,measure.late);
   if(measure.wall_ticks>native_preset_wall_peak)native_preset_wall_peak=measure.wall_ticks;
 #endif
   uint32_t slack=measure.wall_ticks>=ETCH_NATIVE_FRAMES*544u?0u:

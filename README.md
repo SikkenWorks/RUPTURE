@@ -10,8 +10,8 @@ RUPTURE is a monophonic bass synthesizer by SikkenWorks. It pairs Cycle Exchange
 
 | Firmware file | Audio processing |
 | --- | --- |
-| `RUPTURE-V2.1.4-STABLE.fwsc` | Single-core audio. This is the default installer choice. |
-| `RUPTURE-V2.1.4-CORE2-EXPERIMENTAL.fwsc` | Experimental second-core effects processing. Use this build if you have a working recovery method. |
+| `RUPTURE-V2.1.5-STABLE.fwsc` | Single-core audio. This is the default installer choice. |
+| `RUPTURE-V2.1.5-CORE2-EXPERIMENTAL.fwsc` | Experimental second-core effects processing. Use this build if you have a working recovery method. |
 
 Both builds have passed software checks. Startup audio at the physical jack still needs confirmation on an FM1.
 

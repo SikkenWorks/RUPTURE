@@ -3572,6 +3572,13 @@ static void rupture_native_screen(void){
    v.diag_late=native_late;v.diag_guard=native_dma_blocked;
    v.diag_scope=native_scope_deferred;
 #ifdef RUPTURE_BUILD
+   if(ru_diag_view==5u){
+    for(unsigned i=0;i<2;i++){
+     v.window_stats[i*3]=etch_diag_cpu_permille(ru_window_wall[i],budget)/10u;
+     v.window_stats[i*3+1]=etch_diag_cpu_permille(ru_window_render[i],budget)/10u;
+     v.window_stats[i*3+2]=ru_window_late[i];
+    }
+   }
    v.diag_preset_slot=ru_preset_audit_slot;
    v.diag_audit_status=ru_preset_audit_status;
    v.diag_preset_core=ru_preset_open_sig.core;
@@ -5483,7 +5490,8 @@ static void ru_handle_input(uint32_t buttons,uint32_t *pressed_ptr,int32_t selec
  else if(ru_page==RU_PAGE_DIAG){
   /* SEL switches five purely diagnostic displays. No stored settings and
    * no further ISR work; all values are existing peak/snapshot counters. */
-  if(pressed&(1u<<3)){ru_diag_view=(uint8_t)((ru_diag_view+1u)%5u);first_frame=1u;}
+  if(ru_diag_view==5u && select){fm1_irq_off();ru_window_reset();fm1_irq_enable_all();first_frame=1u;}
+  if(pressed&(1u<<3)){ru_diag_view=(uint8_t)((ru_diag_view+1u)%6u);first_frame=1u;}
  }
  else if(ru_page==RU_PAGE_SETTINGS){
   if(ru_settings_open==0u){

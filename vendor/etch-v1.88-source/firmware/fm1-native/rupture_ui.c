@@ -105,6 +105,7 @@ typedef struct {uint8_t page,selected,project,seq_slot,root,mode,keylock,show_ba
  uint16_t diag_control,diag_nested,diag_live_slack;
  uint32_t diag_midi_queue,diag_midi_deferred,diag_postlate;
  uint8_t diag_preset_slot,diag_audit_status;
+ uint32_t window_stats[6];
  uint16_t diag_preset_wall,diag_preset_render,diag_preset_slack;
  uint32_t diag_preset_late,diag_preset_guard;
  /* Read-only V2.0.39 note-on/off DMA profiles, cumulative per power-up. */
@@ -1285,7 +1286,7 @@ static void ru_render_raw(const RuState *v){ru_intro_logo_pending=0u;ru_clear();
   ru_line(12,65,228,65);
   const char *const names[]={"FIRMWARE","IDENTITY","USB LINK","BATT BAND",
    "STORAGE","PROJECT SLOTS","DSP MAX","DMA LATE"};
-  const char *const vals[]={"V2.1.4","FM-1_968",v->system_usb?"CONNECTED":"DISCONNECTED",
+  const char *const vals[]={"V2.1.5","FM-1_968",v->system_usb?"CONNECTED":"DISCONNECTED",
    "",v->system_storage_ok?"READY":v->system_storage_empty?"EMPTY":"CHECK STORAGE",
    "","",""};
   for(int i=0;i<8;i++){
@@ -1307,6 +1308,15 @@ static void ru_render_raw(const RuState *v){ru_intro_logo_pending=0u;ru_clear();
   ru_footer("SEL DETAILS / HOME BACK");return;
  }
  if(page==RU_PAGE_DIAG){
+  if(v->diag_view==5u){
+   const char *names[]={"FIRST 8 WALL %","FIRST 8 RENDER %","FIRST 8 LATE","LATER WALL %","LATER RENDER %","LATER LATE"};
+   ru_center("PRESET TIMING",120,53,1);
+   for(unsigned i=0;i<6;i++){
+    char value[12];ru_uint(v->window_stats[i],value);
+    ru_text(names[i],10,77+i*17,1);ru_text(value,174,77+i*17,1);
+   }
+   ru_footer("TURN SEL RESET / SEL MAIN");return;
+  }
   if(v->diag_view==4u){
    const char *const names[]={"KEY REPAIR","MIDI PANIC","MIDI ON",
     "MIDI OFF","FX JOBS","FX FALLBACK","FX TIMEOUT",
@@ -1320,7 +1330,7 @@ static void ru_render_raw(const RuState *v){ru_intro_logo_pending=0u;ru_clear();
     int y=77+i*17;char value[12];ru_uint(vals[i],value);
     ru_text(names[i],10,y,1);ru_text(value,151,y,1);
    }
-   ru_footer("SEL MAIN / HOME BACK");return;
+   ru_footer("SEL TIMING / HOME BACK");return;
   }
   if(v->diag_view==3u){
    const char *names[]={"NOTE ON", "NOTE OFF", "ON LATES", "OFF LATES",

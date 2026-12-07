@@ -1421,7 +1421,8 @@ static void render_internal(struct etch_native_audio *s,const struct etch_native
     int32_t growl=ru_growl_read_cached(s->cxs.phase,pitch_inc,&growl_mip_cache);
     growl=ru_growl_process(&s->growl,growl,&growl_params);
     /* CXS and SUB modes remain unchanged, including live 64-sample fades. */
-    sample=(int32_t)(((sample*(int32_t)(32768u-blend))+(growl*(int32_t)blend))>>15);
+    if(blend==32768u)sample=growl;
+    else sample=(int32_t)(((sample*(int32_t)(32768u-blend))+(growl*(int32_t)blend))>>15);
    }
    /* Independent subs are added before filters/ADSR. With both OFF, sample
     * remains bit-identical to V1.8. No extra voices or wavetable path. */
