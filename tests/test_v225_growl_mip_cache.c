@@ -27,7 +27,7 @@ static uint32_t pitch_at(uint8_t scenario,uint32_t frame){
 
 int main(void){
  assert(sizeof(RuGrowlMipCache)<=12u);
- uint32_t frames=0u,reused=0u;
+ uint32_t frames=0u,reused=0u,direct=0u;
  for(uint8_t scenario=0u;scenario<16u;scenario++){
   uint32_t phase=0u;
   RuGrowlState old={0},fast={0};
@@ -42,7 +42,8 @@ int main(void){
     p=ru_growl_make_params((uint8_t)((frame/128u)%101u),78u,62u,68u,
                            62u,74u,80u,35u);
    }
-   if(cache.valid&&cache.increment==inc)reused++;
+   if(inc<=29360128u)direct++;
+   else if(cache.valid&&cache.increment==inc)reused++;
    int32_t a=ru_growl_read(phase,inc);
    int32_t b=ru_growl_read_cached(phase,inc,&cache);
    if(a!=b){
@@ -57,8 +58,8 @@ int main(void){
   }
  }
  assert(frames==16u*65536u);
- assert(reused>300000u);
- printf("PASS V2.0.25 GROWL mip-cache parity: %u carrier + formant frames, %u reused increment decisions\n",
-        frames,reused);
+ assert(reused>0u && direct>0u && reused+direct>300000u);
+ printf("PASS V2.0.25 GROWL mip-cache parity: %u carrier + formant frames, %u cache hits, %u direct-band frames\n",
+        frames,reused,direct);
  return 0;
 }

@@ -1,7 +1,7 @@
 {
   "target": "M-VAVE FM-1 / JieLi AC791N-WL82 / pi32v2",
   "app_bytes": 553804,
-  "app_sha256": "272736bfc743f00588a5ce076d9bc76277eb611093675a481168238c72f36e90",
+  "app_sha256": "78901b452f4f52b088f5277601979a581a49c54a8b99fb4e6d11c594b13695e0",
   "app_slot_bytes": 581564,
   "headroom_bytes": 27760,
   "expected_start": "0x2000120",

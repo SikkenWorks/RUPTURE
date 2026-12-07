@@ -27,6 +27,11 @@ static inline int32_t ru_sub_rt_tick(RuSubRt *r,RuSubState *s,
  uint8_t pressure,uint8_t balance,uint8_t memory,uint8_t density){
  /* No costly oscillator while OFF; bypass at extreme pitch increments
   * that cannot safely be quadrupled in uint32_t. */
+ /* A fully faded OFF oscillator has no phase, drift or mix update. */
+ if(type==RU_SUB_OFF && s->running_type==RU_SUB_OFF && !s->mix){
+  ru_sub_rt_reset(r);
+  return 0;
+ }
  if((type==RU_SUB_OFF&&s->running_type==RU_SUB_OFF)||base>0x3fffffffu){
   ru_sub_rt_reset(r);
   return ru_sub_tick(s,type,oct,detune,drift,base,
@@ -52,6 +57,11 @@ static inline int32_t ru_sub_rt_tick(RuSubRt *r,RuSubState *s,
   }
   r->phase=1u;
   return (int32_t)r->from+(((int32_t)r->to-(int32_t)r->from)/4);
+ }
+ /* The fourth interpolation sample lands exactly on the target. */
+ if(r->phase==3u){
+  r->phase=0u;
+  return r->to;
  }
  int32_t sample=(int32_t)r->from+
    ((((int32_t)r->to-(int32_t)r->from)*(int32_t)(r->phase+1u))/4);

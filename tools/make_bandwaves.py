@@ -28,14 +28,9 @@ for name in ('square','saw'):
     lines.append('};')
 lines += [
  'static inline uint8_t ru_wave_band(uint32_t increment){',
- ' if(increment>0x7fffffffu)return 0u;',
- ' if(increment>0x3fffffffu)return 0u;',
- ' if(increment>0x1fffffffu)return 1u;',
- ' if(increment>0x0fffffffu)return 2u;',
- ' if(increment>0x07ffffffu)return 3u;',
- ' if(increment>0x03ffffffu)return 4u;',
- ' if(increment>0x01ffffffu)return 5u;',
- ' return 6u;',
+ ' /* Bit 24 caps the band at six and keeps clz defined at zero pitch. */',
+ ' unsigned zeros=(unsigned)__builtin_clz(increment | 0x01000000u);',
+ ' return zeros ? (uint8_t)(zeros-1u) : 0u;',
  '}',
  'static inline int32_t ru_bandwave_level_read(uint8_t wave,uint8_t level,uint32_t phase){',
  ' uint8_t index=(uint8_t)(phase>>24);',

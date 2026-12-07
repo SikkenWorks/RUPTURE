@@ -1,3 +1,19 @@
+## V2.1.4
+
+- GROWL reads the full wavetable directly below the first band transition, including during pitch modulation.
+
+## V2.1.3
+
+- Active subs use the target sample directly at the end of each four-frame interpolation. Physical DMA timing remains to be measured.
+
+## V2.1.2
+
+- Fully faded OFF sub oscillators skip the oscillator tick. Active voices and fade transitions retain their previous processing.
+
+## V2.1.1
+
+- Select the oscillator wavetable band with the FM1 leading-zero instruction. Square and saw subs and GROWL pitch changes use the same seven bands as before. Physical DMA timing remains to be measured.
+
 ## V2.1.0
 
 - Fixed independent TILT, OCTAVE FUZZ and SANDPAPER inserts at zero mix reusing the previous same-type slot’s wet delta.

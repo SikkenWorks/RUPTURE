@@ -17,6 +17,11 @@ typedef struct {
 } RuGrowlMipCache;
 static inline int32_t ru_growl_read_cached(uint32_t phase,uint32_t increment,
                                          RuGrowlMipCache *cache){
+ /* Below the first crossfade every pitch uses the same full wavetable.
+  * Leave the exact-pitch cache available for the next higher note. */
+ const uint32_t full_band_limit=0x7fffffffu >> 6;
+ if(increment <= full_band_limit - (full_band_limit >> 3))
+  return ru_growl_level_read(6u,phase);
  if(!cache)return ru_growl_read(phase,increment);
  if(!cache->valid||cache->increment!=increment){
   uint8_t level=ru_wave_band(increment);
